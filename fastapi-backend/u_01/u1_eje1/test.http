@@ -1,0 +1,12 @@
+### PRIMER EJEMPLO
+curl -X 'GET' \
+  'http://127.0.0.1:8000/' \
+  -H 'accept: application/json'
+
+### Probar primer ejemplo
+GET http://127.0.0.1:8000/
+Accept: application/json
+
+### Probar segundo ejemplo
+GET http://127.0.0.1:8000/ping
+Accept: application/json

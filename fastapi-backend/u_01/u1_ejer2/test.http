@@ -1,0 +1,10 @@
+### PRIMER EJEMPLO
+curl -X 'GET' \
+  'http://127.0.0.1:8000/items/me' \
+  -H 'accept: application/json'
+
+### POBAR PRIMER EJEMPLO
+GET http://127.0.0.1:8000/items/abc
+Accept: application/json
+
+### SEGUNDO EJEMPLO

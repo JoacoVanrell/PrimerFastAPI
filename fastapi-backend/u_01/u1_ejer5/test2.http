@@ -1,0 +1,35 @@
+###
+POST http://127.0.0.1:8000/items/
+Content-Type: application/json
+Accept: application/json
+
+{
+  "name": "Laptop",
+  "description": "Una computadora potente",
+  "price": 1200.50,
+  "tax": 120.00
+}
+
+###
+PUT http://127.0.0.1:8000/items/1
+Content-Type: application/json
+Accept: application/json
+
+{
+  "name": "Laptop Pro",
+  "description": "Actualizada",
+  "price": 1500.00,
+  "tax": 150.00
+}
+
+###
+PUT http://127.0.0.1:8000/items/2?q=modo_debug
+Content-Type: application/json
+Accept: application/json
+
+{
+  "name": "Monitor",
+  "description": "27 Pulgadas",
+  "price": 300.00,
+  "tax": 30.00
+}

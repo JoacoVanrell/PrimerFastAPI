@@ -1,0 +1,14 @@
+### PRIMER EJEMPLO
+curl -X 'GET' \
+  'http://127.0.0.1:8000/models/alexnet' \
+  -H 'accept: application/json'
+
+### SEGUNDO EJEMPLO
+curl -X 'GET' \
+  'http://127.0.0.1:8000/models/resnet' \
+  -H 'accept: application/json'
+
+### TERCER EJEMPLO
+curl -X 'GET' \
+  'http://127.0.0.1:8000/models/lenet' \
+  -H 'accept: application/json'

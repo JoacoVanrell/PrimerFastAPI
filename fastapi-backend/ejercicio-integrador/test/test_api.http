@@ -1,0 +1,133 @@
+@baseUrl = http://127.0.0.1:8000
+
+### ==========================================
+### MÓDULO: CATEGORÍAS
+### ==========================================
+
+### 1. Listar Categorías
+GET {{baseUrl}}/categorias/
+
+### 2. Crear Categoría (status 201)
+POST {{baseUrl}}/categorias/
+Content-Type: application/json
+
+{
+  "codigo": "DEP-03",
+  "descripcion": "Artículos Deportivos",
+  "activo": true
+}
+
+### 3. Detalle de Categoría existente
+GET {{baseUrl}}/categorias/3
+
+### 4. Actualizar Categoría (reemplazo total)
+PUT {{baseUrl}}/categorias/3
+Content-Type: application/json
+
+{
+  "codigo": "DEP-03",
+  "descripcion": "Deportes y Aire Libre",
+  "activo": true
+}
+
+### 5. Desactivar Categoría (borrado lógico)
+PUT {{baseUrl}}/categorias/3/desactivar
+
+### 6. Categoría inexistente (404)
+GET {{baseUrl}}/categorias/99
+
+### 7. Categoría con código inválido (422)
+# "deportes" no cumple el patrón AAA-99 exigido por el schema
+POST {{baseUrl}}/categorias/
+Content-Type: application/json
+
+{
+  "codigo": "deportes",
+  "descripcion": "Sin formato",
+  "activo": true
+}
+
+
+### ==========================================
+### MÓDULO: PRODUCTOS
+### ==========================================
+
+### 8. Crear Producto (Body + Pydantic + status 201)
+POST {{baseUrl}}/productos/
+Content-Type: application/json
+
+{
+  "nombre": "Teclado Mecánico RGB",
+  "categoria": "INF-01",
+  "precio": 89.90,
+  "stock": 30,
+  "stock_minimo": 8,
+  "activo": true
+}
+
+### 9. Crear un segundo Producto (para probar el paginado)
+POST {{baseUrl}}/productos/
+Content-Type: application/json
+
+{
+  "nombre": "Mouse Inalámbrico",
+  "categoria": "INF-01",
+  "precio": 34.50,
+  "stock": 12,
+  "stock_minimo": 4,
+  "activo": true
+}
+
+### 10. Listar Productos (Query Parameters)
+GET {{baseUrl}}/productos/?skip=0&limit=5
+
+### 11. Detalle de Producto (Path Parameter + response_model)
+GET {{baseUrl}}/productos/1
+
+### 12. Actualizar Producto (reemplazo total)
+# Dejamos el stock (3) por debajo del stock_minimo (8) para disparar la alerta
+PUT {{baseUrl}}/productos/1
+Content-Type: application/json
+
+{
+  "nombre": "Teclado Mecánico RGB Pro",
+  "categoria": "INF-01",
+  "precio": 109.00,
+  "stock": 3,
+  "stock_minimo": 8,
+  "activo": true
+}
+
+### 13. Consultar Stock (lógica de negocio)
+# Debe devolver "bajo_stock_minimo": true por el PUT anterior
+GET {{baseUrl}}/productos/1/stock
+
+### 14. Desactivar Producto (borrado lógico)
+PUT {{baseUrl}}/productos/1/desactivar
+
+### 15. Producto inexistente (404)
+GET {{baseUrl}}/productos/99
+
+### 16. Producto inválido (422 automático)
+# Falla por dos motivos:
+# - "INFORMATICA" no cumple el patrón AAA-99
+# - el precio es negativo y el schema exige gt=0
+POST {{baseUrl}}/productos/
+Content-Type: application/json
+
+{
+  "nombre": "Monitor Roto",
+  "categoria": "INFORMATICA",
+  "precio": -50.00,
+  "stock": 5,
+  "stock_minimo": 5,
+  "activo": true
+}
+
+### 17. Limit fuera de rango (422)
+# El schema del endpoint define limit con le=50
+GET {{baseUrl}}/productos/?skip=0&limit=100
+
+### 18. Id inválido en el path (422)
+# El Path está declarado con gt=0
+GET {{baseUrl}}/productos/0

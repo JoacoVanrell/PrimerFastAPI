@@ -1,0 +1,10 @@
+### Solicitud POST con Request Body
+POST http://127.0.0.1:8000/items/
+Content-Type: application/json
+
+{
+  "name": "Laptop",
+  "description": "Una computadora potente",
+  "price": 1200.5,
+  "tax": 120.5
+}
